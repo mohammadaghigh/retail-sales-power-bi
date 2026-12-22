@@ -13,7 +13,7 @@ Higher volume added about €64,000 of gross profit. Customers bought slightly l
 Furniture. It was sold at an average discount of 11.8%, while the other categories stayed around 3%. Almost all of the €59,000 comes from there.
 
 **Did the discounts at least bring in more units?**
-No. Furniture sold about 1.9 units per sales line with or without a discount, and its total units went down a little. I checked this one in SQL, in the [sql-business-questions](https://github.com/mohammadaghigh/sql-business-questions) repository.
+No. Furniture sold about 1.9 units per sales line with or without a discount, and its total units went down a little. I checked this one in SQL, in the [retail-sales-sql](https://github.com/mohammadaghigh/retail-sales-sql) repository.
 
 **Which stores missed the target?**
 Seven of twelve. All three stores in the South were more than 12% short, so that looks like a regional problem and not a bad store manager.
