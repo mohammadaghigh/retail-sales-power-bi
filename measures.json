@@ -1,0 +1,104 @@
+{
+  "Sales": {
+    "Sales": {
+      "description": "Sales after discounts.",
+      "format": "number",
+      "dax": "SUM ( Sales[SalesAmount] )"
+    },
+    "Cost": {
+      "description": "Cost of the goods sold.",
+      "format": "number",
+      "dax": "SUM ( Sales[CostAmount] )"
+    },
+    "Units": {
+      "description": "Units sold.",
+      "format": "number",
+      "dax": "SUM ( Sales[Quantity] )"
+    },
+    "Gross profit": {
+      "description": "Sales minus cost.",
+      "format": "number",
+      "dax": "[Sales] - [Cost]"
+    },
+    "Gross margin %": {
+      "description": "Gross profit as a share of sales.",
+      "format": "percent",
+      "dax": "DIVIDE ( [Gross profit], [Sales] )"
+    },
+    "Sales LY": {
+      "description": "Sales in the same period last year.",
+      "format": "number",
+      "dax": "CALCULATE ( [Sales] , SAMEPERIODLASTYEAR ( 'Date'[Date] ) )"
+    },
+    "Cost LY": {
+      "description": "Cost in the same period last year.",
+      "format": "number",
+      "dax": "CALCULATE ( [Cost] , SAMEPERIODLASTYEAR ( 'Date'[Date] ) )"
+    },
+    "Units LY": {
+      "description": "Units in the same period last year.",
+      "format": "number",
+      "dax": "CALCULATE ( [Units] , SAMEPERIODLASTYEAR ( 'Date'[Date] ) )"
+    },
+    "Gross profit LY": {
+      "description": "Gross profit in the same period last year.",
+      "format": "number",
+      "dax": "[Sales LY] - [Cost LY]"
+    },
+    "Sales change %": {
+      "description": "Sales growth against last year.",
+      "format": "percent",
+      "dax": "DIVIDE ( [Sales] - [Sales LY], [Sales LY] )"
+    },
+    "Gross profit change %": {
+      "description": "Gross profit growth against last year.",
+      "format": "percent",
+      "dax": "DIVIDE ( [Gross profit] - [Gross profit LY], [Gross profit LY] )"
+    },
+    "Volume effect": {
+      "description": "Profit from selling more or fewer units, at last year's average profit per unit.",
+      "format": "number",
+      "dax": "( [Units] - [Units LY] ) * DIVIDE ( [Gross profit LY], [Units LY] )"
+    },
+    "Mix effect": {
+      "description": "Profit from selling a richer or poorer mix of products.",
+      "format": "number",
+      "dax": "VAR ProfitAtOldRates =\n    SUMX ( VALUES ( 'Product'[ProductKey] ), [Units] * DIVIDE ( [Gross profit LY], [Units LY] ) )\nRETURN\n    ProfitAtOldRates - [Units] * DIVIDE ( [Gross profit LY], [Units LY] )"
+    },
+    "Price effect": {
+      "description": "Profit from a change in the average price paid, which includes discounts.",
+      "format": "number",
+      "dax": "SUMX (\n    VALUES ( 'Product'[ProductKey] ),\n    [Sales] - [Units] * DIVIDE ( [Sales LY], [Units LY] )\n)"
+    },
+    "Cost effect": {
+      "description": "Profit from a change in unit cost.",
+      "format": "number",
+      "dax": "SUMX (\n    VALUES ( 'Product'[ProductKey] ),\n    [Units] * DIVIDE ( [Cost LY], [Units LY] ) - [Cost]\n)"
+    },
+    "Bridge value": {
+      "description": "Feeds the waterfall. The four steps add up to the change in gross profit.",
+      "format": "number",
+      "dax": "ROUND (\n    SUMX (\n        VALUES ( Bridge[Step] ),\n        SWITCH (\n            Bridge[Step],\n            \"Volume\", [Volume effect],\n            \"Product mix\", [Mix effect],\n            \"Price and discounts\", [Price effect],\n            \"Unit cost\", [Cost effect]\n        )\n    ),\n    0\n)"
+    },
+    "Average discount %": {
+      "description": "Discount as a share of list price, weighted by value.",
+      "format": "percent",
+      "dax": "DIVIDE (\n    SUMX ( Sales, Sales[Quantity] * RELATED ( 'Product'[UnitPrice] ) * Sales[DiscountRate] ),\n    SUMX ( Sales, Sales[Quantity] * RELATED ( 'Product'[UnitPrice] ) )\n)"
+    },
+    "Target sales": {
+      "description": "Monthly store targets.",
+      "format": "number",
+      "dax": "SUM ( Target[TargetAmount] )"
+    },
+    "Against target": {
+      "description": "Sales minus target.",
+      "format": "number",
+      "dax": "[Sales] - [Target sales]"
+    },
+    "Against target %": {
+      "description": "Distance from target as a share of target.",
+      "format": "percent",
+      "dax": "DIVIDE ( [Against target], [Target sales] )"
+    }
+  }
+}
